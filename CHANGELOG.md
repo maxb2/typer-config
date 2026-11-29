@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.5.2](https://github.com/maxb2/typer-config/releases/tag/1.5.2) - 2026-11-29
+
+<small>[Compare with 1.5.1](https://github.com/maxb2/typer-config/compare/1.5.1...1.5.2)</small>
+
+### Bug Fixes
+
+- support typer 0.29 BadParameter types ([9ea060e](https://github.com/maxb2/typer-config/commit/9ea060e4c84a379582da2a49dc0795167568b72a))
+
 ## [1.5.1](https://github.com/maxb2/typer-config/releases/tag/1.5.1) - 2026-03-01
 
 <small>[Compare with 1.5.0](https://github.com/maxb2/typer-config/compare/1.5.0...1.5.1)</small>
