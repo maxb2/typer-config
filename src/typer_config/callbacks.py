@@ -33,7 +33,9 @@ def conf_callback_factory(loader: ConfigLoader) -> ConfigParameterCallback:
     """
 
     def _callback(
-        ctx: Context, param: CallbackParam, param_value: TyperParameterValue
+        ctx: Context,
+        param: CallbackParam,  # noqa: ARG001
+        param_value: TyperParameterValue,
     ) -> TyperParameterValue:
         """Generated typer config parameter callback.
 
@@ -54,7 +56,9 @@ def conf_callback_factory(loader: ConfigLoader) -> ConfigParameterCallback:
             ctx.default_map = ctx.default_map or {}  # Initialize the default map
             ctx.default_map.update(conf)  # Merge the config Dict into default_map
         except Exception as ex:
-            raise BadParameter(str(ex), ctx=ctx, param=param) from ex
+            # NOTE: typer attaches `param` to the error itself. Don't pass it:
+            # typer>=0.29 types it as a private class, not `CallbackParam`.
+            raise BadParameter(str(ex), ctx=ctx) from ex
         return param_value
 
     return _callback

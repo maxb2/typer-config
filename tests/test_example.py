@@ -297,6 +297,20 @@ def test_missing_config_warning_format(simple_app_decorated, confs):
     ), f"Default warning formatter was active (found 'utils.py' in stderr) for {conf!r}"
 
 
+def test_bad_config_error_has_param(simple_app):
+    """Typer attaches the config parameter to loading errors."""
+
+    _app = simple_app(typer_config.yaml_conf_callback)
+
+    result = RUNNER.invoke(
+        _app, ["--config", "non_existent.yml"], standalone_mode=False
+    )
+
+    assert isinstance(result.exception, typer.BadParameter)
+    assert result.exception.param is not None
+    assert result.exception.param.name == "config"
+
+
 def test_pyproject_example(simple_app):
     """Test pyproject example."""
 
